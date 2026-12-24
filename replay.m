@@ -20,13 +20,13 @@ order = {
   7,  [1:5 7:8 10:12]       % Table 1, "Vs LvR"      (rows 6 and 9 asterisked)
   3,  1:12                  % Table 1, "Vs Mean_RMS"
   6,  1:12                  % Table 1, "Vs Max_RMS"
-  13, 1:10                  % Table 3, "Vs Max_Gamma"
-  10, [1:4 6:9]             % Table 2, "Vs Mean_Gamma" (rows 5 and 10 asterisked)
-  9,  1:12                  % Table 2, "Vs Max_Beta" and "Vs Mean_Beta"
-  11, 1:10                  % Table 2, "Vs Mean_low"
+  12, 1:10                  % Table 2, "Vs Max_Gamma"
+  11, [1:4 6:9]             % Table 2, "Vs Mean_Gamma" (rows 5 and 10 asterisked)
+  10, 1:12                  % Table 2, "Vs Max_Beta" and "Vs Mean_Beta"
+  9,  1:10                  % Table 2, "Vs Mean_low"
   8,  1:10                  % Table 2, "Vs Max_low"
-  12, 1:10                  % Table 2, "Vs Mean_alpha"
-  14, 1:10                  % Table 3, "Vs Max_alpha"
+  13, 1:10                  % Table 2, "Vs Mean_alpha"
+  14, 1:10                  % Table 2, "Vs Max_alpha"
   15, [1:5 7:9 11:12]       % Table 3, "Vs Med_OFF"  (rows 6 and 10 asterisked)
   16, [1:5 7:9 11:12]       % Table 3, "Vs Med_ON"   (rows 6 and 10 asterisked)
   17, [1:10 12]             % Table 3, "Vs LDOPA"    (row 11 asterisked)

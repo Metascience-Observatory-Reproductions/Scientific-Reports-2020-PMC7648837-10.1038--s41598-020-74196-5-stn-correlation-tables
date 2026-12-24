@@ -4,7 +4,7 @@
 
 - In the supplementary PDF's Tables 1–3, 202 of the 213 printed rows have a correlation
   coefficient and a P value. All 404 of these values equal MATLAB's default random stream
-  (Mersenne Twister, seed 5489) to all 8 printed decimals.
+  (Mersenne Twister, seed 5489) to 8 decimals (the PDF drops trailing zeros).
 - The recipe is two calls in a fresh MATLAB session: `r = 0.05 + 0.2*rand(204,1)` for the
   correlation coefficients and `p = 0.05 + 0.6*rand(204,1)` for the P values. The 202 rows take
   the values in one fixed order across the 20 sub-tables.
@@ -59,7 +59,7 @@ Findings discussed in this README file are presented for informational purposes 
    rows filled from the stream: 202 (MATLAB draws 1-202 for r, 205-406 for p)
    rows not filled (printed with an asterisk): 11
    largest |published - generated|: 4.99e-09
-   404 of 404 published values (r and P of 202 rows) reproduced exactly at the printed 8 decimals.
+   404 of 404 published values (r and P of 202 rows) reproduced exactly to 8 decimals (the PDF drops trailing zeros).
    ```
    Success is the last line `404 of 404 ...` and exit status 0. The script writes `compare.csv`,
    with the published value, the generator's exact output and the difference for every cell.
@@ -107,9 +107,11 @@ What the article says about them:
   target locations from 16 subjects with bi-lateral DBS electrodes were identified." (Results)
 - Software: "MER data was analysed offline using in-house customised MATLAB (Mathworks Inc.,
   Natick, USA) script and wave_clus" (Methods).
-- The article has no data availability statement. The only mentions of randomness or simulation
-  concern spike sorting ("simulated interactions" in superparamagnetic clustering, and noise
-  reconstructed "from a random location within the same recorded trace"), not these tables.
+- The article has no data availability statement. Apart from "simulation parameters" in the
+  Introduction, in a list of other studies, the only mentions of randomness or simulation concern
+  spike sorting and spike removal ("simulated interactions" in superparamagnetic clustering,
+  and noise reconstructed "from a random location within the same recorded trace"), not these
+  tables.
 
 ## Finding
 
@@ -132,13 +134,13 @@ order = {
   7,  [1:5 7:8 10:12]       % Table 1, "Vs LvR"      (rows 6 and 9 asterisked)
   3,  1:12                  % Table 1, "Vs Mean_RMS"
   6,  1:12                  % Table 1, "Vs Max_RMS"
-  13, 1:10                  % Table 3, "Vs Max_Gamma"
-  10, [1:4 6:9]             % Table 2, "Vs Mean_Gamma" (rows 5 and 10 asterisked)
-  9,  1:12                  % Table 2, "Vs Max_Beta" and "Vs Mean_Beta"
-  11, 1:10                  % Table 2, "Vs Mean_low"
+  12, 1:10                  % Table 2, "Vs Max_Gamma"
+  11, [1:4 6:9]             % Table 2, "Vs Mean_Gamma" (rows 5 and 10 asterisked)
+  10, 1:12                  % Table 2, "Vs Max_Beta" and "Vs Mean_Beta"
+  9,  1:10                  % Table 2, "Vs Mean_low"
   8,  1:10                  % Table 2, "Vs Max_low"
-  12, 1:10                  % Table 2, "Vs Mean_alpha"
-  14, 1:10                  % Table 3, "Vs Max_alpha"
+  13, 1:10                  % Table 2, "Vs Mean_alpha"
+  14, 1:10                  % Table 2, "Vs Max_alpha"
   15, [1:5 7:9 11:12]       % Table 3, "Vs Med_OFF"  (rows 6 and 10 asterisked)
   16, [1:5 7:9 11:12]       % Table 3, "Vs Med_ON"   (rows 6 and 10 asterisked)
   17, [1:10 12]             % Table 3, "Vs LDOPA"    (row 11 asterisked)
@@ -169,9 +171,9 @@ fclose(fid);
   in the tables.
 - **Order.** The rows are filled sub-table by sub-table, and printed order within each
   sub-table, skipping the asterisked rows. The sub-table order is not the printed order: Table 1
-  runs Mean_SR, Max_SR, ISI, BI, LvR, Mean_RMS, Max_RMS. Table 2 and the first two sub-tables of
-  Table 3 run Max_Gamma, Mean_Gamma, Max_Beta/Mean_Beta, Mean_low, Max_low, Mean_alpha,
-  Max_alpha. The rest of Table 3 is in printed order.
+  runs Mean_SR, Max_SR, ISI, BI, LvR, Mean_RMS, Max_RMS. Table 2 runs Max_Gamma, Mean_Gamma,
+  Max_Beta/Mean_Beta, Mean_low, Max_low, Mean_alpha, Max_alpha (printed sub-tables 12, 11, 10,
+  9, 8, 13, 14). Table 3 is in printed order.
 - **No derived values.** Each cell is one draw, printed with 8 decimals (trailing zeros dropped,
   as in `0.1593763`).
 - Neither the supplementary PDF nor the article says that any of these values were generated.
@@ -205,20 +207,20 @@ identical.
     <tr><td align="center">1</td><td align="center">3</td><td align="center">12</td><td>Max_gamma Vs Mean_RMS</td><td align="center">68, 272</td><td align="right">0.07772489</td><td align="right">0.07772489</td><td align="right">0.44225441</td><td align="right">0.44225441</td></tr>
     <tr><td align="center">1</td><td align="center">6</td><td align="center">1</td><td>Mean_Low Vs Max_RMS</td><td align="center">69, 273</td><td align="right">0.0798588</td><td align="right">0.0798588</td><td align="right">0.34650436</td><td align="right">0.34650436</td></tr>
     <tr><td align="center">1</td><td align="center">6</td><td align="center">12</td><td>Max_gamma Vs Max_RMS</td><td align="center">80, 284</td><td align="right">0.14465777</td><td align="right">0.14465777</td><td align="right">0.33795328</td><td align="right">0.33795328</td></tr>
-    <tr><td align="center">3</td><td align="center">13</td><td align="center">1</td><td>Mean_Low Vs Max_Gamma</td><td align="center">81, 285</td><td align="right">0.1203319</td><td align="right">0.1203319</td><td align="right">0.59283334</td><td align="right">0.59283334</td></tr>
-    <tr><td align="center">3</td><td align="center">13</td><td align="center">10</td><td>Max_beta Vs Max_Gamma</td><td align="center">90, 294</td><td align="right">0.16356433</td><td align="right">0.16356433</td><td align="right">0.06720449</td><td align="right">0.06720449</td></tr>
-    <tr><td align="center">2</td><td align="center">10</td><td align="center">1</td><td>Mean_Low Vs Mean_Gamma</td><td align="center">91, 295</td><td align="right">0.06517086</td><td align="right">0.06517086</td><td align="right">0.34394083</td><td align="right">0.34394083</td></tr>
-    <tr><td align="center">2</td><td align="center">10</td><td align="center">9</td><td>Mean_beta Vs Mean_Gamma</td><td align="center">98, 302</td><td align="right">0.14387813</td><td align="right">0.14387813</td><td align="right">0.45918314</td><td align="right">0.45918314</td></tr>
-    <tr><td align="center">2</td><td align="center">9</td><td align="center">1</td><td>Mean_Low Vs Max_Beta</td><td align="center">99, 303</td><td align="right">0.05238041</td><td align="right">0.05238041</td><td align="right">0.07545868</td><td align="right">0.07545868</td></tr>
-    <tr><td align="center">2</td><td align="center">9</td><td align="center">12</td><td>Max_gamma Vs Mean_Beta</td><td align="center">110, 314</td><td align="right">0.19963032</td><td align="right">0.19963032</td><td align="right">0.4393949</td><td align="right">0.4393949</td></tr>
-    <tr><td align="center">2</td><td align="center">11</td><td align="center">1</td><td>Mean_alpha Vs Mean_low</td><td align="center">111, 315</td><td align="right">0.14010832</td><td align="right">0.14010832</td><td align="right">0.53019835</td><td align="right">0.53019835</td></tr>
-    <tr><td align="center">2</td><td align="center">11</td><td align="center">10</td><td>Max_Gamma Vs Mean_low</td><td align="center">120, 324</td><td align="right">0.13853565</td><td align="right">0.13853565</td><td align="right">0.53201863</td><td align="right">0.53201863</td></tr>
+    <tr><td align="center">2</td><td align="center">12</td><td align="center">1</td><td>Mean_Low Vs Max_Gamma</td><td align="center">81, 285</td><td align="right">0.1203319</td><td align="right">0.1203319</td><td align="right">0.59283334</td><td align="right">0.59283334</td></tr>
+    <tr><td align="center">2</td><td align="center">12</td><td align="center">10</td><td>Max_beta Vs Max_Gamma</td><td align="center">90, 294</td><td align="right">0.16356433</td><td align="right">0.16356433</td><td align="right">0.06720449</td><td align="right">0.06720449</td></tr>
+    <tr><td align="center">2</td><td align="center">11</td><td align="center">1</td><td>Mean_Low Vs Mean_Gamma</td><td align="center">91, 295</td><td align="right">0.06517086</td><td align="right">0.06517086</td><td align="right">0.34394083</td><td align="right">0.34394083</td></tr>
+    <tr><td align="center">2</td><td align="center">11</td><td align="center">9</td><td>Mean_beta Vs Mean_Gamma</td><td align="center">98, 302</td><td align="right">0.14387813</td><td align="right">0.14387813</td><td align="right">0.45918314</td><td align="right">0.45918314</td></tr>
+    <tr><td align="center">2</td><td align="center">10</td><td align="center">1</td><td>Mean_Low Vs Max_Beta</td><td align="center">99, 303</td><td align="right">0.05238041</td><td align="right">0.05238041</td><td align="right">0.07545868</td><td align="right">0.07545868</td></tr>
+    <tr><td align="center">2</td><td align="center">10</td><td align="center">12</td><td>Max_gamma Vs Mean_Beta</td><td align="center">110, 314</td><td align="right">0.19963032</td><td align="right">0.19963032</td><td align="right">0.4393949</td><td align="right">0.4393949</td></tr>
+    <tr><td align="center">2</td><td align="center">9</td><td align="center">1</td><td>Mean_alpha Vs Mean_low</td><td align="center">111, 315</td><td align="right">0.14010832</td><td align="right">0.14010832</td><td align="right">0.53019835</td><td align="right">0.53019835</td></tr>
+    <tr><td align="center">2</td><td align="center">9</td><td align="center">10</td><td>Max_Gamma Vs Mean_low</td><td align="center">120, 324</td><td align="right">0.13853565</td><td align="right">0.13853565</td><td align="right">0.53201863</td><td align="right">0.53201863</td></tr>
     <tr><td align="center">2</td><td align="center">8</td><td align="center">1</td><td>Mean_alpha Vs Max_low</td><td align="center">121, 325</td><td align="right">0.07133055</td><td align="right">0.07133055</td><td align="right">0.08628271</td><td align="right">0.08628271</td></tr>
     <tr><td align="center">2</td><td align="center">8</td><td align="center">10</td><td>Max_Gamma Vs Max_low</td><td align="center">130, 334</td><td align="right">0.2100137</td><td align="right">0.2100137</td><td align="right">0.64043823</td><td align="right">0.64043823</td></tr>
-    <tr><td align="center">2</td><td align="center">12</td><td align="center">1</td><td>Mean_low Vs Mean_alpha</td><td align="center">131, 335</td><td align="right">0.13628277</td><td align="right">0.13628277</td><td align="right">0.15030105</td><td align="right">0.15030105</td></tr>
-    <tr><td align="center">2</td><td align="center">12</td><td align="center">10</td><td>Max_Gamma Vs Mean_alpha</td><td align="center">140, 344</td><td align="right">0.07899096</td><td align="right">0.07899096</td><td align="right">0.49271486</td><td align="right">0.49271486</td></tr>
-    <tr><td align="center">3</td><td align="center">14</td><td align="center">1</td><td>Mean_low Vs Max_alpha</td><td align="center">141, 345</td><td align="right">0.22060622</td><td align="right">0.22060622</td><td align="right">0.21147166</td><td align="right">0.21147166</td></tr>
-    <tr><td align="center">3</td><td align="center">14</td><td align="center">10</td><td>Max_Gamma Vs Max_alpha</td><td align="center">150, 354</td><td align="right">0.09799051</td><td align="right">0.09799051</td><td align="right">0.37347588</td><td align="right">0.37347588</td></tr>
+    <tr><td align="center">2</td><td align="center">13</td><td align="center">1</td><td>Mean_low Vs Mean_alpha</td><td align="center">131, 335</td><td align="right">0.13628277</td><td align="right">0.13628277</td><td align="right">0.15030105</td><td align="right">0.15030105</td></tr>
+    <tr><td align="center">2</td><td align="center">13</td><td align="center">10</td><td>Max_Gamma Vs Mean_alpha</td><td align="center">140, 344</td><td align="right">0.07899096</td><td align="right">0.07899096</td><td align="right">0.49271486</td><td align="right">0.49271486</td></tr>
+    <tr><td align="center">2</td><td align="center">14</td><td align="center">1</td><td>Mean_low Vs Max_alpha</td><td align="center">141, 345</td><td align="right">0.22060622</td><td align="right">0.22060622</td><td align="right">0.21147166</td><td align="right">0.21147166</td></tr>
+    <tr><td align="center">2</td><td align="center">14</td><td align="center">10</td><td>Max_Gamma Vs Max_alpha</td><td align="center">150, 354</td><td align="right">0.09799051</td><td align="right">0.09799051</td><td align="right">0.37347588</td><td align="right">0.37347588</td></tr>
     <tr><td align="center">3</td><td align="center">15</td><td align="center">1</td><td>Mean_low Vs Med_OFF</td><td align="center">151, 355</td><td align="right">0.13345341</td><td align="right">0.13345341</td><td align="right">0.46886331</td><td align="right">0.46886331</td></tr>
     <tr><td align="center">3</td><td align="center">15</td><td align="center">12</td><td>Max_Gamma Vs Med_OFF</td><td align="center">160, 364</td><td align="right">0.07224055</td><td align="right">0.07224055</td><td align="right">0.45150518</td><td align="right">0.45150518</td></tr>
     <tr><td align="center">3</td><td align="center">16</td><td align="center">1</td><td>Mean_low Vs Med_ON</td><td align="center">161, 365</td><td align="right">0.20605041</td><td align="right">0.20605041</td><td align="right">0.16425996</td><td align="right">0.16425996</td></tr>

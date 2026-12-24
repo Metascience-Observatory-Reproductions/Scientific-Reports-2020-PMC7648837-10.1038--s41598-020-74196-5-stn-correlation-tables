@@ -64,8 +64,8 @@ quotes = [  # (text in the Results, sub_table, row)
     ("high beta band (r = 0.208, p = 0.30)", 2, 8),
     ("maximum overall beta ~ LvR (r = 0.487, p = 0.007)", 7, 9),
     ("low beta ~ LvR (r = 0.576, p = 0.008)", 7, 6),
-    ("mean gamma ~ maximum beta (r = -0.603, p = 0.0013)", 10, 10),
-    ("mean gamma ~ mean of low beta (r = -0.575, p = 0.004)", 10, 5),
+    ("mean gamma ~ maximum beta (r = -0.603, p = 0.0013)", 11, 10),
+    ("mean gamma ~ mean of low beta (r = -0.575, p = 0.004)", 11, 5),
     ("UPDRS Med off ~ maximum beta (r = 0.767, p = 0.000005)", 15, 10),
     ("UPDRS Med on ~ maximum beta (r = 0.602, p = 0.0013)", 16, 10),
     ("levodopa reduction ~ mean gamma (r = -0.579, p = 0.0024)", 17, 11),
@@ -86,4 +86,4 @@ for s, i in ((15, 8), (16, 8)):
 print("\n5. Small differences between the main text and the tables.")
 print("   The text's 'maximum overall beta frequency amplitude and LvR (r = 0.487, p = 0.007)' is the row printed")
 print(f"   as '{by[(7, 9)]['Parameters']}' ({by[(7, 9)]['Correlation coefficient']}, {by[(7, 9)]['P value']}).")
-print(f"   The text's 'mean of low beta (r = - 0.575, p = 0.004)' has P printed as {by[(10, 5)]['P value']} in the table.")
+print(f"   The text's 'mean of low beta (r = - 0.575, p = 0.004)' has P printed as {by[(11, 5)]['P value']} in the table.")

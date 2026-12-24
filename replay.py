@@ -42,13 +42,13 @@ ORDER = [
     (7, [1, 2, 3, 4, 5, 7, 8, 10, 11, 12]),   # Table 1, "Vs LvR"
     (3, range(1, 13)),                        # Table 1, "Vs Mean_RMS"
     (6, range(1, 13)),                        # Table 1, "Vs Max_RMS"
-    (13, range(1, 11)),                       # Table 3, "Vs Max_Gamma"
-    (10, [1, 2, 3, 4, 6, 7, 8, 9]),           # Table 2, "Vs Mean_Gamma"
-    (9, range(1, 13)),                        # Table 2, "Vs Max_Beta" and "Vs Mean_Beta"
-    (11, range(1, 11)),                       # Table 2, "Vs Mean_low"
+    (12, range(1, 11)),                       # Table 2, "Vs Max_Gamma"
+    (11, [1, 2, 3, 4, 6, 7, 8, 9]),           # Table 2, "Vs Mean_Gamma"
+    (10, range(1, 13)),                       # Table 2, "Vs Max_Beta" and "Vs Mean_Beta"
+    (9, range(1, 11)),                        # Table 2, "Vs Mean_low"
     (8, range(1, 11)),                        # Table 2, "Vs Max_low"
-    (12, range(1, 11)),                       # Table 2, "Vs Mean_alpha"
-    (14, range(1, 11)),                       # Table 3, "Vs Max_alpha"
+    (13, range(1, 11)),                       # Table 2, "Vs Mean_alpha"
+    (14, range(1, 11)),                       # Table 2, "Vs Max_alpha"
     (15, [1, 2, 3, 4, 5, 7, 8, 9, 11, 12]),   # Table 3, "Vs Med_OFF"
     (16, [1, 2, 3, 4, 5, 7, 8, 9, 11, 12]),   # Table 3, "Vs Med_ON"
     (17, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]),  # Table 3, "Vs LDOPA"
@@ -98,5 +98,5 @@ print("Supplementary Tables 1-3 (41598_2020_74196_MOESM1_ESM.pdf): 213 rows in 2
 print(f"rows filled from the stream: {k} (MATLAB draws 1-{k} for r, {205}-{204 + k} for p)")
 print(f"rows not filled (printed with an asterisk): {len(starred)}")
 print(f"largest |published - generated|: {max(abs(float(d[c + '_diff'])) for d in out for c in ('correlation_coefficient', 'p_value')):.2e}")
-print(f"{n_ok} of {n} published values (r and P of {k} rows) reproduced exactly at the printed 8 decimals.")
+print(f"{n_ok} of {n} published values (r and P of {k} rows) reproduced exactly to 8 decimals (the PDF drops trailing zeros).")
 sys.exit(0 if n_ok == n else 1)
